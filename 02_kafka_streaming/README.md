@@ -105,6 +105,18 @@ Al re-arrancar el broker, debemos eliminar los logs para empezar de forma limpia
 
 `rm -rf /tmp/kraft-combined-logs/`
 
+
+# Pyspark streaming
+
+Para arrancar los jobs de spark streaming, arrancar el broker de Kafka y ejecutar el productor serializado según las instrucciones, y en otra ventana ejecutar los jobs de pyspark con `spark-submit` indicando el package spark-sql-kafka:
+
+```
+cd <path de apache spark>
+
+bin/spark-submit --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.2.0 /<ruta al fichero>/pyspark_ventanas.py 
+```
+
+
 Más ejemplos en el repo oficial del máster:
 
 https://github.com/gonzalobd/master-bigdata-2026/tree/main
