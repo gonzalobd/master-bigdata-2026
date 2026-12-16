@@ -52,6 +52,9 @@ select extract(month from order_timestamp) from orders;
 select extract(month from order_timestamp) as mes, count(*) from orders group by mes;
 
 
+create or replace schema my_db.bronze;
+create or replace schema my_db.silver;
+create schema my_db.gold;
 
 
 create or replace stage my_db.bronze.archivos;
@@ -63,9 +66,6 @@ CREATE OR REPLACE FILE FORMAT my_db.bronze.CSV_FORMAT
     FIELD_OPTIONALLY_ENCLOSED_BY = '"';
 
 
-create or replace schema my_db.bronze;
-create or replace schema my_db.silver;
-create schema my_db.gold;
 
 use schema bronze;
 
